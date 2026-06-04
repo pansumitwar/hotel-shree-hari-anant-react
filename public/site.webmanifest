@@ -1,0 +1,22 @@
+{
+  "name": "Hotel Shree Hari Anant",
+  "short_name": "Shree Hari Anant",
+  "description": "Premium stay in Badrinath near Badrinath Temple",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1222",
+  "theme_color": "#0c1222",
+  "icons": [
+    {
+      "src": "/logo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    }
+  ]
+}

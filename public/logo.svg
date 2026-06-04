@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" fill="none" role="img" aria-label="Hotel Shree Hari Anant Badrinath">
+  <defs>
+    <linearGradient id="lg-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8c96a"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="lg-peak" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#c9a227"/>
+      <stop offset="100%" stop-color="#e8c96a"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 4)">
+    <rect width="80" height="80" rx="12" fill="#0c1222"/>
+    <rect x="4" y="4" width="72" height="72" rx="9" stroke="url(#lg-gold)" stroke-width="1.5" fill="none"/>
+    <path d="M12 58 L30 34 L40 46 L50 28 L68 58 Z" fill="url(#lg-peak)"/>
+    <path d="M38 28 L40 20 L42 28 Z" fill="#e8c96a"/>
+    <rect x="39" y="28" width="2" height="7" fill="url(#lg-gold)"/>
+    <circle cx="40" cy="18" r="1.5" fill="#faf8f5"/>
+    <text x="40" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#faf8f5" letter-spacing="2.5">SHA</text>
+  </g>
+  <text x="100" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#0c1222">Shree Hari Anant</text>
+  <text x="100" y="58" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="#c9a227" letter-spacing="4">BADRINATH</text>
+  <line x1="100" y1="66" x2="340" y2="66" stroke="#c9a227" stroke-width="1" opacity="0.35"/>
+  <text x="100" y="78" font-family="system-ui, sans-serif" font-size="9" fill="#6b6560" letter-spacing="1">Hotel · Uttarakhand</text>
+</svg>

@@ -1,0 +1,11 @@
+node_modules
+dist
+.next
+out
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+.DS_Store
+hotel-site.zip
+hotel-site.zip.zip
