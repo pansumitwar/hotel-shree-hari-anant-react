@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { mkdirSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -34,6 +34,10 @@ ${routes
 </urlset>
 `;
 
-const outDir = join(__dirname, "..", "dist");
-writeFileSync(join(outDir, "sitemap.xml"), xml, "utf-8");
-console.log("Wrote dist/sitemap.xml");
+const root = join(__dirname, "..");
+for (const dir of ["dist", "public"]) {
+  const dirPath = join(root, dir);
+  mkdirSync(dirPath, { recursive: true });
+  writeFileSync(join(dirPath, "sitemap.xml"), xml, "utf-8");
+  console.log(`Wrote ${dir}/sitemap.xml`);
+}

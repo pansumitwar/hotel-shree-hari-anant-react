@@ -65,8 +65,29 @@ npm run preview
 | https://hotelshreeharianant.com/booking | Form submits |
 | https://hotelshreeharianant.com/admin | Firebase login + bookings list |
 | https://hotelshreeharianant.com/rooms | Direct link works (SPA routing) |
+| https://hotelshreeharianant.com/sitemap.xml | XML sitemap (not 404/500) |
+| https://hotelshreeharianant.com/robots.txt | Lists sitemap URL |
 
 If `/rooms` shows 404, `.htaccess` is missing or `mod_rewrite` is off — contact GoDaddy support.
+
+---
+
+## Part 6 — Google Search (required for search results)
+
+Deploying the site does **not** automatically list it on Google. After each production build and upload:
+
+1. Open [Google Search Console](https://search.google.com/search-console).
+2. Add property **https://hotelshreeharianant.com** (URL prefix).
+3. Verify ownership:
+   - Copy the `content` value from the HTML meta tag Google gives you.
+   - Add to `.env.local`: `VITE_GOOGLE_SITE_VERIFICATION=that_value`
+   - Run `npm run build` and re-upload `dist/`.
+4. In Search Console → **Sitemaps** → submit: `https://hotelshreeharianant.com/sitemap.xml`
+5. Use **URL inspection** → enter your homepage → **Request indexing**.
+
+Indexing usually takes **several days to a few weeks** for a new domain. Also create or claim your [Google Business Profile](https://business.google.com) for “Hotel Shree Hari Anant, Badrinath” — that helps local searches.
+
+Search tips: people often search **“hotel shree hari anant badrinath”** or **“hotel near badrinath temple”**; your page titles and descriptions already target those phrases.
 
 ---
 

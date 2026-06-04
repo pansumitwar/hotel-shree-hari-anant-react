@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { DEFAULT_OG_IMAGE, getPageMeta, SITE_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -23,7 +23,7 @@ function setMeta(name: string, content: string, property = false) {
 function usePageMeta(seo: SeoConfig) {
   const meta = getPageMeta(seo);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = meta.title;
 
     let canonical = document.querySelector(
@@ -59,7 +59,7 @@ export function PageSEO({ seo }: { seo: SeoConfig }) {
 }
 
 export function DefaultSEO() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = "en-IN";
     let canonical = document.querySelector(
       'link[rel="canonical"]'

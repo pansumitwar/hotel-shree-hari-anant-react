@@ -1,19 +1,23 @@
-import { absoluteBrandUrl, BRAND } from "./brand";
+import { BRAND } from "./brand";
 import { SITE } from "./site";
-import { SITE_URL, DEFAULT_OG_IMAGE } from "./seo";
+import { resolveSiteUrl, DEFAULT_OG_IMAGE } from "./seo";
 
-export function getHotelJsonLd() {
+function brandUrl(siteUrl: string, path: string): string {
+  return `${siteUrl}${path}`;
+}
+
+export function getHotelJsonLd(siteUrl = resolveSiteUrl()) {
   return {
     "@context": "https://schema.org",
     "@type": "Hotel",
-    "@id": `${SITE_URL}/#hotel`,
+    "@id": `${siteUrl}/#hotel`,
     name: SITE.name,
     alternateName: SITE.shortName,
     description:
       "Hotel Shree Hari Anant offers comfortable accommodation in Badrinath, Uttarakhand — walking distance to Badrinath Temple with hot water, Wi‑Fi, parking, and pure vegetarian dining.",
-    url: SITE_URL,
-    logo: absoluteBrandUrl(BRAND.icon),
-    image: [absoluteBrandUrl(BRAND.icon), DEFAULT_OG_IMAGE],
+    url: siteUrl,
+    logo: brandUrl(siteUrl, BRAND.icon),
+    image: [brandUrl(siteUrl, BRAND.icon), DEFAULT_OG_IMAGE],
     telephone: SITE.phoneTel,
     email: SITE.email,
     priceRange: "₹₹",
@@ -54,27 +58,27 @@ export function getHotelJsonLd() {
   };
 }
 
-export function getWebSiteJsonLd() {
+export function getWebSiteJsonLd(siteUrl = resolveSiteUrl()) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
+    "@id": `${siteUrl}/#website`,
     name: SITE.name,
-    url: SITE_URL,
+    url: siteUrl,
     description: SITE.tagline,
     inLanguage: "en-IN",
-    publisher: { "@id": `${SITE_URL}/#hotel` },
+    publisher: { "@id": `${siteUrl}/#hotel` },
   };
 }
 
-export function getLodgingBusinessJsonLd() {
+export function getLodgingBusinessJsonLd(siteUrl = resolveSiteUrl()) {
   return {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     name: SITE.name,
-    url: SITE_URL,
+    url: siteUrl,
     telephone: SITE.phoneTel,
-    image: absoluteBrandUrl(BRAND.icon),
+    image: brandUrl(siteUrl, BRAND.icon),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Badrinath",
@@ -98,7 +102,7 @@ export function getLodgingBusinessJsonLd() {
   };
 }
 
-export function getFaqJsonLd() {
+export function getFaqJsonLd(siteUrl = resolveSiteUrl()) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -132,13 +136,18 @@ export function getFaqJsonLd() {
         name: "How do I book a room?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Submit the reservation form at ${SITE_URL}/booking or call ${SITE.phoneDisplay}. Our team confirms availability by phone.`,
+          text: `Submit the reservation form at ${siteUrl}/booking or call ${SITE.phoneDisplay}. Our team confirms availability by phone.`,
         },
       },
     ],
   };
 }
 
-export function getAllJsonLd() {
-  return [getHotelJsonLd(), getWebSiteJsonLd(), getLodgingBusinessJsonLd(), getFaqJsonLd()];
+export function getAllJsonLd(siteUrl = resolveSiteUrl()) {
+  return [
+    getHotelJsonLd(siteUrl),
+    getWebSiteJsonLd(siteUrl),
+    getLodgingBusinessJsonLd(siteUrl),
+    getFaqJsonLd(siteUrl),
+  ];
 }

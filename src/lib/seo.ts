@@ -1,10 +1,17 @@
 import { SITE } from "./site";
 
-export const SITE_URL =
-  (import.meta.env.VITE_SITE_URL || "https://hotelshreeharianant.com").replace(
-    /\/$/,
-    ""
-  );
+const DEFAULT_SITE_URL = "https://hotelshreeharianant.com";
+
+export function resolveSiteUrl(url?: string): string {
+  const envUrl =
+    typeof import.meta !== "undefined" && import.meta.env
+      ? import.meta.env.VITE_SITE_URL
+      : undefined;
+  const raw = url || envUrl || DEFAULT_SITE_URL;
+  return raw.replace(/\/$/, "");
+}
+
+export const SITE_URL = resolveSiteUrl();
 
 export const DEFAULT_OG_IMAGE = "https://i.postimg.cc/fW6dCFKQ/Image01.jpg";
 
@@ -34,13 +41,11 @@ type PageSeoInput = {
   noIndex?: boolean;
 };
 
-export function getPageMeta({
-  title,
-  description,
-  path,
-  noIndex = false,
-}: PageSeoInput) {
-  const canonical = `${SITE_URL}${path === "/" ? "" : path}`;
+export function getPageMeta(
+  { title, description, path, noIndex = false }: PageSeoInput,
+  siteUrl: string = SITE_URL
+) {
+  const canonical = `${siteUrl}${path === "/" ? "" : path}`;
   const ogTitle = path === "/" ? title : `${title} | ${SITE.name}`;
   const keywords = SITE_KEYWORDS.join(", ");
 

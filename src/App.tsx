@@ -3,7 +3,6 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
-import { JsonLd } from "@/components/JsonLd";
 import { DefaultSEO } from "@/components/PageSEO";
 import { HomePage } from "@/pages/HomePage";
 import { RoomsPage } from "@/pages/RoomsPage";
@@ -20,7 +19,6 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
       <DefaultSEO />
-      <JsonLd />
       <Header />
       <main className="flex-1">
         <Routes>
