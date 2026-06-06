@@ -4,7 +4,7 @@ export const IMAGES = {
   slideshow: [
     { src: "https://i.postimg.cc/VLZk4b1T/Image03.jpg", alt: "Himalayan panorama" },
     { src: "https://i.postimg.cc/bvwJ2r3P/Image03.jpg", alt: "Pilgrim retreat" },
-    { src: "https://i.postimg.cc/6Q8KXvM7/Image05.jpg", alt: "Mountain town" },
+    { src: "https://i.postimg.cc/cCpWMF00/Image12.jpg", alt: "Mountain town" },
     { src: "https://i.postimg.cc/NfQw0VdD/Image06.jpg", alt: "Sacred Badrinath" },
     { src: "https://i.postimg.cc/DzJ9DKzc/Image07.jpg", alt: "Valley views" },
     { src: "https://i.postimg.cc/j2XmNx8s/Image08.jpg", alt: "Alpine scenery" },
@@ -14,7 +14,7 @@ export const IMAGES = {
     { url: "https://i.postimg.cc/P5zhyHNV/Image01.jpg", alt: "Mountain vista" },
     { url: "https://i.postimg.cc/pyMbQcvF/Image02.jpg", alt: "Hotel exterior" },
     { url: "https://i.postimg.cc/bvwJ2r3P/Image03.jpg", alt: "River valley" },
-    { url: "https://i.postimg.cc/6Q8KXvM7/Image05.jpg", alt: "Townscape" },
+    { url: "https://i.postimg.cc/cCpWMF00/Image12.jpg", alt: "Townscape" },
     { url: "https://i.postimg.cc/NfQw0VdD/Image06.jpg", alt: "Cloudy valley" },
     { url: "https://i.postimg.cc/htp4ggg8/Image04.jpg", alt: "Snow peaks" },
     { url: "https://i.postimg.cc/DzJ9DKzc/Image07.jpg", alt: "Ridge line" },
